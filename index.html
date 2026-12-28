@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ASCII Studio: turn a photo into ASCII art</title>
+  <title>ASCII Studio: turn photos and videos into ASCII art</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="portrait" aria-label="Your photo drawn with ASCII characters"></canvas>
+  <canvas id="art" aria-label="Your picture drawn with ASCII characters" hidden></canvas>
 
   <div id="welcome">
     <h1>ASCII Studio</h1>
-    <p>Turn a photo into animated ASCII art.<br />Your photo stays on your device: nothing is uploaded.</p>
-    <label class="button">Choose a photo<input class="picker" type="file" accept="image/*" hidden /></label>
+    <p>Turn a photo or video into animated ASCII art.<br />Your file stays on your device: nothing is uploaded.</p>
+    <label class="button">Choose a photo or video<input class="picker" type="file" accept="image/*,video/*" hidden /></label>
     <p class="small">or drop one anywhere on this page</p>
     <footer>
       <p class="tagline">Create your own memories</p>
@@ -27,14 +27,21 @@
   </div>
 
   <div id="bar" hidden>
-    <button id="jpeg" type="button">Download JPEG</button>
-    <button id="video" type="button">Download MP4</button>
-    <label>New photo<input class="picker" type="file" accept="image/*" hidden /></label>
+    <div class="row">
+      <select id="style" aria-label="Colour style"><option value="color">Full colour</option><option value="mono">Black &amp; white</option><option value="matrix">Matrix green</option><option value="gold">Golden</option></select>
+      <select id="anim" aria-label="Animation"><option value="assemble">Fly together</option><option value="rain">Code rain</option><option value="bloom">Bloom</option><option value="type">Typewriter</option></select>
+      <select id="detail" aria-label="Detail"><option value="110">Big letters</option><option value="160" selected>Clear</option><option value="220">Extra fine</option></select>
+    </div>
+    <div class="row">
+      <button id="replay" type="button">Replay</button>
+      <button id="jpeg" type="button">Download JPEG</button>
+      <button id="video" type="button">Download MP4</button>
+      <label>New file<input class="picker" type="file" accept="image/*,video/*" hidden /></label>
+    </div>
   </div>
 
   <div id="toast" role="status" hidden></div>
 
-  <script src="animated-ascii.js"></script>
   <script src="studio.js"></script>
 </body>
 </html>

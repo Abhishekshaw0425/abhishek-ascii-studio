@@ -1,71 +1,22 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
-html, body {
-  height: 100%;
-  overflow: hidden;
-  background: #050506;
-  touch-action: none;
-  user-select: none;
+html, body { height: 100%; overflow: hidden; background: #050506; color: #e9e9e9; font: 14px/1.5 ui-monospace, Menlo, monospace; }
+[hidden] { display: none !important; }
+body { display: flex; flex-direction: column; height: 100dvh; }
+#art { flex: 1; min-height: 0; width: 100%; object-fit: contain; padding: 10px; }
+#welcome { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; }
+#welcome h1 { font-size: 30px; letter-spacing: .08em; background: linear-gradient(90deg, #ff5c93, #ffc46b, #6be7ff, #ff5c93); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 8s linear infinite; }
+@keyframes flow { to { background-position: 300% 0; } }
+.small { color: #999; font-size: 13px; }
+.tagline { font-size: 17px; letter-spacing: .06em; }
+footer { margin-top: 40px; }
+.insta { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 10px; color: #e9e9e9; text-decoration: none; }
+.insta:hover, .insta:focus-visible { color: #ff5c93; }
+.button, #bar button, #bar label, #bar select {
+  font: inherit; color: #e9e9e9; background: #111115; border: 1px solid #55555f; border-radius: 999px; padding: 9px 16px; cursor: pointer;
 }
-body[data-theme="paper"] { background: #f2f2f2; }
-
-#portrait { position: fixed; inset: 0; display: block; cursor: crosshair; }
-
-#welcome {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  text-align: center;
-  font: 15px/1.6 ui-monospace, Menlo, monospace;
-  color: #e9e9e9;
-}
-#welcome[hidden], #toast[hidden] { display: none; }
-#welcome h1 { font-size: 28px; letter-spacing: 0.08em; }
-#welcome .small { color: #888; font-size: 13px; }
-.button {
-  margin-top: 8px;
-  padding: 10px 22px;
-  border: 1px solid #e9e9e9;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-.button:hover { background: #e9e9e9; color: #000; }
-
-#toast {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  max-width: min(640px, 92vw);
-  padding: 12px 18px;
-  border-radius: 10px;
-  background: rgba(20, 20, 20, 0.88);
-  color: #eee;
-  font: 13px/1.5 ui-monospace, Menlo, monospace;
-}
-#toast pre { margin-top: 8px; padding: 8px; background: #000; border-radius: 6px; white-space: pre-wrap; user-select: text; }
-
-
-#bar {
-  position: fixed; left: 0; right: 0; bottom: 0; height: 80px;
-  display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap;
-  font: 14px ui-monospace, Menlo, monospace; color: #e9e9e9; background: #050506;
-}
-#bar[hidden] { display: none; }
-#bar button, #bar label {
-  font: inherit; color: inherit; background: transparent; cursor: pointer;
-  border: 1px solid #e9e9e9; border-radius: 999px; padding: 9px 16px;
-}
-#bar button:disabled { opacity: 0.4; cursor: wait; }
-#toast { bottom: 92px; text-align: center; width: max-content; }
-
-#welcome { padding: 0 20px; }
-#welcome footer { position: absolute; left: 16px; right: 16px; bottom: 28px; }
-#welcome .tagline { font-size: 17px; letter-spacing: 0.06em; }
-#welcome .insta { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 10px; color: #e9e9e9; text-decoration: none; }
-#welcome .insta:hover, #welcome .insta:focus-visible { color: #ff5c93; }
+.button { border-color: #e9e9e9; margin-top: 8px; padding: 11px 24px; }
+.button:hover, #bar button:hover, #bar label:hover { border-color: #ff5c93; }
+#bar { display: flex; flex-direction: column; gap: 8px; padding: 8px 8px calc(12px + env(safe-area-inset-bottom)); }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#bar :disabled { opacity: .4; cursor: wait; }
+#toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); width: max-content; max-width: 92vw; padding: 10px 16px; border-radius: 10px; background: rgba(20,20,24,.92); text-align: center; }

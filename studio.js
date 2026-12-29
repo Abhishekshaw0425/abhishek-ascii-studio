@@ -13,6 +13,7 @@
   let start = 0, busy = false, toastTimer;
   let video = null, vid = null, audio = null;       // set while a video is loaded
   const MAX_SECONDS = 60;
+  let mosaic = null, mosaicInput = null;            // set while a mosaic is shown
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
@@ -132,6 +133,13 @@
   }
 
   function build() {
+    if (mosaicInput) {
+      const across = { 110: 40, 160: 56, 220: 72 }[$("detail").value];
+      mosaic = window.Mosaic.create(mosaicInput.main, mosaicInput.thumbs, across, mosaicInput.options);
+      canvas.width = mosaic.width; canvas.height = mosaic.height;
+      art = mosaic.full;
+      return;
+    }
     if (video) return setupVideo();
     if (!photo) return;
     const style = $("style").value;
@@ -255,7 +263,8 @@
     requestAnimationFrame(loop);
     if (!art) return;
     if (video) paintVideo();
-    render((now - start) / 1000);
+    if (mosaic) mosaic.render(ctx, still ? window.Mosaic.SECONDS - 0.3 : (now - start) / 1000 % (window.Mosaic.SECONDS + 2));
+    else render((now - start) / 1000);
     if (recording) recording((now - start) / 1000);
   }
   requestAnimationFrame(loop);
@@ -276,13 +285,55 @@
     build(); replay();
   }
 
+  function closeMosaic() {
+    mosaic = mosaicInput = null;
+    document.body.classList.remove("mosaic");
+  }
+
+  // ---------- Photo mosaic set-up ----------
+  let mainImage = null, thumbs = [], reading = false;
+  const status = () => {
+    $("mosaic-status").textContent = (mainImage ? "Main photo ready. " : "No main photo yet. ") + thumbs.length + " memory photos.";
+    $("mosaic-make").disabled = reading || !mainImage || !thumbs.length;
+  };
+  $("mosaic-open").addEventListener("click", () => { $("mosaic-setup").hidden = false; $("mosaic-open").hidden = true; });
+  $("mosaic-main").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    mainImage = await window.Mosaic.loadImage(file);
+    status();
+    if (!mainImage) say("That photo could not be opened. Please use a JPG or PNG.", 5000);
+  });
+  $("mosaic-memories").addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files).slice(0, 400);
+    reading = true; thumbs = [];
+    for (let i = 0; i < files.length; i++) {
+      const img = await window.Mosaic.loadImage(files[i]);
+      if (img) thumbs.push(window.Mosaic.thumb(img));
+      $("mosaic-status").textContent = "Reading photo " + (i + 1) + " of " + files.length + "…";
+    }
+    reading = false;
+    status();
+  });
+  $("mosaic-make").addEventListener("click", () => {
+    say("Building your mosaic…");
+    setTimeout(() => {
+      closeVideo(); photo = null;
+      mosaicInput = { main: mainImage, thumbs, options: {
+        title: $("mosaic-title").value.trim(), line: $("mosaic-line").value.trim(),
+        sign: $("mosaic-sign").value.trim(), sepia: $("mosaic-sepia").checked } };
+      document.body.classList.add("mosaic");
+      shown(); say("");
+    }, 60);
+  });
+
   function openVideo(file) {
     const v = document.createElement("video");
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
     say("Loading your video…");
     v.onloadeddata = () => {
       v.onloadeddata = null;
-      closeVideo(); photo = null; video = v; shown();
+      closeVideo(); closeMosaic(); photo = null; video = v; shown();
       say(v.duration > MAX_SECONDS ? "Long video: the download keeps the first " + MAX_SECONDS + " seconds." : "", 6000);
     };
     v.onerror = () => { URL.revokeObjectURL(v.src); say("This video could not be opened. Please use an MP4 or WebM file.", 6000); };
@@ -296,7 +347,7 @@
     const url = URL.createObjectURL(file), img = new Image();
     say("Drawing your photo…");
     img.onload = () => {
-      closeVideo(); photo = img; shown(); say("");
+      closeVideo(); closeMosaic(); photo = img; shown(); say("");
       URL.revokeObjectURL(url);
     };
     img.onerror = () => { URL.revokeObjectURL(url); say("This file could not be opened. Please use a JPG or PNG photo.", 6000); };
@@ -325,6 +376,7 @@
   $("jpeg").addEventListener("click", () => {
     lock(true);
     const out = make(canvas.width, canvas.height);
+    out.width = art.width; out.height = art.height;
     out.getContext("2d").drawImage(art, 0, 0);       // the finished picture, without motion
     out.toBlob((blob) => { save(blob, "ascii-art.jpg"); lock(false); say("JPEG saved.", 3000); }, "image/jpeg", 0.93);
   });
@@ -340,7 +392,7 @@
     const out = make(Math.round(canvas.width * k / 2) * 2, Math.round(canvas.height * k / 2) * 2);
     const g = out.getContext("2d");
     const clip = video;
-    let seconds = VIDEO_SECONDS;
+    let seconds = mosaic ? window.Mosaic.SECONDS : VIDEO_SECONDS;
     const stream = () => out.captureStream(30);
     let tracks;
     if (clip) {
@@ -367,7 +419,8 @@
       replay();
       tracks = stream();
     }
-    render(0); g.drawImage(canvas, 0, 0, out.width, out.height);
+    if (mosaic) mosaic.render(ctx, 0); else render(0);
+    g.drawImage(canvas, 0, 0, out.width, out.height);
     const rec = new MediaRecorder(tracks, { mimeType: type, videoBitsPerSecond: 10000000 });
     const chunks = [];
     rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };

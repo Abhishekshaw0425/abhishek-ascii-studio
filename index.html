@@ -14,6 +14,20 @@
     <p>Turn a photo or video into animated ASCII art.<br />Your file stays on your device: nothing is uploaded.</p>
     <label class="button">Choose a photo or video<input class="picker" type="file" accept="image/*,video/*" hidden /></label>
     <p class="small">or drop one anywhere on this page</p>
+    <button id="mosaic-open" class="button" type="button">Make a photo mosaic</button>
+    <div id="mosaic-setup" hidden>
+      <p>1. Pick the main photo. 2. Pick your memory photos (30 or more looks best).</p>
+      <div class="row">
+        <label class="button">Main photo<input id="mosaic-main" type="file" accept="image/*" hidden /></label>
+        <label class="button">Memory photos<input id="mosaic-memories" type="file" accept="image/*" multiple hidden /></label>
+      </div>
+      <label class="field">Top words<input id="mosaic-title" type="text" maxlength="30" value="all of us" /></label>
+      <label class="field">Your message<input id="mosaic-line" type="text" maxlength="60" value="every little memory came together as you" /></label>
+      <label class="field">Signed by<input id="mosaic-sign" type="text" maxlength="30" value="Abhishek ASCII Studio" /></label>
+      <label class="small"><input id="mosaic-sepia" type="checkbox" checked /> Warm film colour</label>
+      <p class="small" id="mosaic-status" role="status">Nothing picked yet.</p>
+      <button id="mosaic-make" class="button" type="button" disabled>Create mosaic</button>
+    </div>
     <footer>
       <p class="tagline">Create your own memories</p>
       <p class="small">Built by Abhishek Shaw with love &#10084;&#65039;</p>
@@ -42,6 +56,7 @@
 
   <div id="toast" role="status" hidden></div>
 
+  <script src="mosaic.js"></script>
   <script src="studio.js"></script>
 </body>
 </html>

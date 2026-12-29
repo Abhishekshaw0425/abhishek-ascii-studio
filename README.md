@@ -1,6 +1,6 @@
 # Abhishek ASCII Studio
 
-Turn a photo or video into animated ASCII art and download it as a JPEG or MP4. Four animations, four colour styles and three letter sizes. Everything runs in your browser; files are never uploaded.
+Turn a photo or video into animated ASCII art and download it as a JPEG or MP4. Four animations, four colour styles and three letter sizes. There is also a Photo Mosaic mode that builds one photo out of your memory photos. Everything runs in your browser; files are never uploaded.
 
 **Live:** https://abhishek-ascii-studio.pages.dev
 

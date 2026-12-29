@@ -3,60 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ASCII Studio: turn photos and videos into ASCII art</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Abhishek ASCII Studio: photo and video effects</title>
+  <link rel="stylesheet" href="effects.css" />
 </head>
 <body>
-  <canvas id="art" aria-label="Your picture drawn with ASCII characters" hidden></canvas>
-
-  <div id="welcome">
-    <h1>ASCII Studio</h1>
-    <p>Turn a photo or video into animated ASCII art.<br />Your file stays on your device: nothing is uploaded.</p>
-    <label class="button">Choose a photo or video<input class="picker" type="file" accept="image/*,video/*" hidden /></label>
-    <p class="small">or drop one anywhere on this page</p>
-    <button id="mosaic-open" class="button" type="button">Make a photo mosaic</button>
-    <div id="mosaic-setup" hidden>
-      <p>1. Pick the main photo. 2. Pick your memory photos (30 or more looks best).</p>
+  <header>
+    <strong>Abhishek ASCII Studio</strong>
+    <a href="classic.html">ASCII &amp; mosaic studio</a>
+    <span>Create your own memories</span>
+  </header>
+  <main>
+    <canvas id="stage" width="720" height="1280" aria-label="Effect preview"></canvas>
+    <aside>
+      <div id="list" role="group" aria-label="Choose an effect"></div>
+      <p id="hint"></p>
+      <label class="field">Your words<input id="words" type="text" maxlength="80" value="love you, miss you, always" /></label>
+      <label class="field">Message on the video<input id="message" type="text" maxlength="50" value="made just for you" /></label>
       <div class="row">
-        <label class="button">Main photo<input id="mosaic-main" type="file" accept="image/*" hidden /></label>
-        <label class="button">Memory photos<input id="mosaic-memories" type="file" accept="image/*" multiple hidden /></label>
+        <label class="pick main">Upload photo or video<input id="photo" type="file" accept="image/*,video/*" hidden /></label>
+        <label class="pick">Memory photos<input id="memories" type="file" accept="image/*" multiple hidden /></label>
+        <label class="pick">Song<input id="song" type="file" accept="audio/*" hidden /></label>
       </div>
-      <label class="field">Top words<input id="mosaic-title" type="text" maxlength="30" value="all of us" /></label>
-      <label class="field">Your message<input id="mosaic-line" type="text" maxlength="60" value="every little memory came together as you" /></label>
-      <label class="field">Signed by<input id="mosaic-sign" type="text" maxlength="30" value="Abhishek ASCII Studio" /></label>
-      <label class="small"><input id="mosaic-sepia" type="checkbox" checked /> Warm film colour</label>
-      <p class="small" id="mosaic-status" role="status">Nothing picked yet.</p>
-      <button id="mosaic-make" class="button" type="button" disabled>Create mosaic</button>
-    </div>
-    <footer>
-      <p class="tagline">Create your own memories</p>
-      <p class="small">Built by Abhishek Shaw with love &#10084;&#65039;</p>
-      <a class="insta" href="https://www.instagram.com/iamabhishekshaw/" target="_blank" rel="noopener noreferrer" aria-label="Abhishek Shaw on Instagram">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/>
-        </svg>
-        <span>@iamabhishekshaw</span>
-      </a>
-    </footer>
-  </div>
-
-  <div id="bar" hidden>
-    <div class="row">
-      <select id="style" aria-label="Colour style"><option value="color">Full colour</option><option value="mono">Black &amp; white</option><option value="matrix">Matrix green</option><option value="gold">Golden</option></select>
-      <select id="anim" aria-label="Animation"><option value="assemble">Fly together</option><option value="rain">Code rain</option><option value="bloom">Bloom</option><option value="type">Typewriter</option></select>
-      <select id="detail" aria-label="Detail"><option value="110">Big letters</option><option value="160" selected>Clear</option><option value="220">Extra fine</option></select>
-    </div>
-    <div class="row">
-      <button id="replay" type="button">Replay</button>
-      <button id="jpeg" type="button">Download JPEG</button>
-      <button id="video" type="button">Download MP4</button>
-      <label>New file<input class="picker" type="file" accept="image/*,video/*" hidden /></label>
-    </div>
-  </div>
-
-  <div id="toast" role="status" hidden></div>
-
-  <script src="mosaic.js"></script>
-  <script src="studio.js"></script>
+      <p id="status" role="status">Your files stay on your device.</p>
+      <div class="row">
+        <button id="replay" type="button">Replay</button>
+        <button id="jpeg" type="button">Download JPEG</button>
+        <button id="video" type="button">Download MP4</button>
+      </div>
+      <p class="by">Built by Abhishek Shaw with love ❤️ · <a href="https://www.instagram.com/iamabhishekshaw/" target="_blank" rel="noopener noreferrer">@iamabhishekshaw</a></p>
+    </aside>
+  </main>
+  <script src="effects.js"></script>
 </body>
 </html>
